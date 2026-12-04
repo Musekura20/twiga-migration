@@ -15,16 +15,19 @@ body {
   color: #f8fafc;
 }
 
-main {
-  padding: 40px;
-}
-
 button {
-  display: flex;
+  display: inline-flex;
+  justify-content: center;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 10px 14px;
   border: 1px solid #cbd5e1;
   border-radius: 8px;
   cursor: pointer;
+  font: inherit;
+}
+
+input,
+select {
+  font: inherit;
 }
