@@ -1,3 +1,5 @@
+import TimerDisplay from "./components/timer/TimerDisplay";
+import SessionHistory from "./components/sessions/SessionHistory";
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { CheckCircle, BookOpen } from "lucide-react";
@@ -69,6 +71,9 @@ function Dashboard() {
 
         <main className="main-content">
           <TaskForm />
+          <TimerDisplay />
+
+          <SessionHistory />
           <TaskList selectedSubject={selectedSubject} />
         </main>
       </div>
