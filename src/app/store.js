@@ -5,9 +5,11 @@ import tasksReducer from "../features/tasks/tasksSlice";
 import subjectsReducer from "../features/subjects/subjectsSlice";
 import timerReducer from "../features/timer/timerSlice";
 import sessionsReducer from "../features/sessions/sessionsSlice";
+import authReducer from "../features/auth/authSlice";
 
 export const store = configureStore({
   reducer: {
+    auth: authReducer,
     ui: uiReducer,
     tasks: tasksReducer,
     subjects: subjectsReducer,
@@ -15,3 +17,4 @@ export const store = configureStore({
     sessions: sessionsReducer,
   },
 });
+

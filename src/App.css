@@ -324,3 +324,80 @@
 .session-item strong {
   font-size: 14px;
 }
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #f1f5f9;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+.login-card svg {
+  color: #172554;
+  margin-bottom: 16px;
+}
+
+.login-card h1 {
+  color: #172554;
+  margin-bottom: 12px;
+}
+
+.login-card p {
+  color: #64748b;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.login-card button {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.login-card span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.dark .login-screen {
+  background: #0f172a;
+}
+
+.dark .login-card {
+  background: #1e293b;
+}
+
+.dark .login-card h1,
+.dark .login-card svg {
+  color: #bfdbfe;
+}
+
+.dark .login-card p,
+.dark .login-card span {
+  color: #cbd5e1;
+}

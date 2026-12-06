@@ -1,13 +1,15 @@
-import TimerDisplay from "./components/timer/TimerDisplay";
-import SessionHistory from "./components/sessions/SessionHistory";
+
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { CheckCircle, BookOpen } from "lucide-react";
 
 import ThemeToggle from "./components/layout/ThemeToggle";
+import AuthButton from "./components/auth/AuthButton";
 import SubjectList from "./components/subjects/SubjectList";
 import TaskForm from "./components/tasks/TaskForm";
 import TaskList from "./components/tasks/TaskList";
+import TimerDisplay from "./components/timer/TimerDisplay";
+import SessionHistory from "./components/sessions/SessionHistory";
 
 import { AppProvider } from "./context/AppContext";
 import { useThemeEffect } from "./hooks/useThemeEffect";
@@ -15,15 +17,31 @@ import { selectCompletedCount } from "./features/tasks/taskSelectors";
 
 import "./App.css";
 
-function Dashboard() {
-  useThemeEffect();
+function LoginScreen() {
+  return (
+    <div className="login-screen">
+      <div className="login-card">
+        <BookOpen size={42} />
 
+        <h1>Welcome to Twiga</h1>
+
+        <p>
+          Your personal study planner. Organize your tasks,
+          manage your subjects, and track your study progress.
+        </p>
+
+        <AuthButton />
+
+        <span>Log in to continue to your study space.</span>
+      </div>
+    </div>
+  );
+}
+
+function Dashboard() {
   const [selectedSubject, setSelectedSubject] = useState(null);
 
-  const totalTasks = useSelector(
-    (state) => state.tasks.items.length
-  );
-
+  const totalTasks = useSelector((state) => state.tasks.items.length);
   const completedTasks = useSelector(selectCompletedCount);
 
   return (
@@ -37,7 +55,10 @@ function Dashboard() {
           </div>
         </div>
 
-        <ThemeToggle />
+        <div className="header-actions">
+          <AuthButton />
+          <ThemeToggle />
+        </div>
       </header>
 
       <section className="welcome-section">
@@ -72,7 +93,6 @@ function Dashboard() {
         <main className="main-content">
           <TaskForm />
           <TimerDisplay />
-
           <SessionHistory />
           <TaskList selectedSubject={selectedSubject} />
         </main>
@@ -81,10 +101,18 @@ function Dashboard() {
   );
 }
 
+function AppContent() {
+  useThemeEffect();
+
+  const isLoggedIn = useSelector((state) => state.auth.isLoggedIn);
+
+  return isLoggedIn ? <Dashboard /> : <LoginScreen />;
+}
+
 function App() {
   return (
     <AppProvider>
-      <Dashboard />
+      <AppContent />
     </AppProvider>
   );
 }

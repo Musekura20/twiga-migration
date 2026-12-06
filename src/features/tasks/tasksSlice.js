@@ -1,5 +1,5 @@
 import { createSlice, nanoid } from "@reduxjs/toolkit";
-
+import { loggedOut } from "../auth/authSlice";
 const initialState = {
   items: [],
 };
@@ -44,6 +44,9 @@ const tasksSlice = createSlice({
       );
     },
   },
+  extraReducers: (builder) => {
+  builder.addCase(loggedOut, () => initialState);
+},
 });
 
 export const {

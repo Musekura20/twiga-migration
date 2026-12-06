@@ -1,4 +1,5 @@
 import { createSlice, nanoid } from "@reduxjs/toolkit";
+import { loggedOut } from "../auth/authSlice";
 
 const initialState = {
   items: [
@@ -28,6 +29,9 @@ const subjectsSlice = createSlice({
       },
     },
   },
+  extraReducers: (builder) => {
+  builder.addCase(loggedOut, () => initialState);
+},
 });
 
 export const { subjectAdded } = subjectsSlice.actions;
