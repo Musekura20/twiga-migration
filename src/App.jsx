@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useSelector } from "react-redux";
 import { CheckCircle, BookOpen } from "lucide-react";
@@ -11,7 +10,6 @@ import TaskList from "./components/tasks/TaskList";
 import TimerDisplay from "./components/timer/TimerDisplay";
 import SessionHistory from "./components/sessions/SessionHistory";
 
-import { AppProvider } from "./context/AppContext";
 import { useThemeEffect } from "./hooks/useThemeEffect";
 import { selectCompletedCount } from "./features/tasks/taskSelectors";
 
@@ -110,11 +108,7 @@ function AppContent() {
 }
 
 function App() {
-  return (
-    <AppProvider>
-      <AppContent />
-    </AppProvider>
-  );
+  return <AppContent />;
 }
 
 export default App;
