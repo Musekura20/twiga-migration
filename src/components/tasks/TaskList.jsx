@@ -1,7 +1,6 @@
-import { useContext, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 
-import { AppContext } from "../../context/AppContext";
 import {
   selectAllTasks,
   selectTasksBySubject,
@@ -9,31 +8,89 @@ import {
 
 import TaskItem from "./TaskItem";
 
-function TaskList({ selectedSubject }) {
-  const { state, dispatch } = useContext(AppContext);
+function getFilterFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const filter = params.get("filter");
 
+  if (["all", "pending", "completed"].includes(filter)) {
+    return filter;
+  }
+
+  return "all";
+}
+
+function TaskList({ selectedSubject }) {
   const subjects = useSelector((store) => store.subjects.items);
 
   const taskSelector = useMemo(
     () =>
-      selectedSubject ? selectTasksBySubject(selectedSubject) : selectAllTasks,
-    [selectedSubject],
+      selectedSubject
+        ? selectTasksBySubject(selectedSubject)
+        : selectAllTasks,
+    [selectedSubject]
   );
 
   const tasks = useSelector(taskSelector);
 
-  const filteredTasks = tasks.filter((task) => {
-    const matchesSearch = task.title
-      .toLowerCase()
-      .includes(state.search.toLowerCase());
+  // Search state
+  const [searchInput, setSearchInput] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
 
-    const matchesFilter =
-      state.filter === "all" ||
-      (state.filter === "completed" && task.done) ||
-      (state.filter === "pending" && !task.done);
+  // Filter state comes from the URL
+  const [filter, setFilter] = useState(getFilterFromUrl);
 
-    return matchesSearch && matchesFilter;
-  });
+  // Wait 300ms after typing before applying the search
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setSearchTerm(searchInput);
+    }, 300);
+
+    return () => clearTimeout(timeout);
+  }, [searchInput]);
+
+  // Update filter when the browser back/forward buttons are used
+  useEffect(() => {
+    function handlePopState() {
+      setFilter(getFilterFromUrl());
+    }
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+
+  function handleFilterChange(event) {
+    const newFilter = event.target.value;
+
+    setFilter(newFilter);
+
+    const url = new URL(window.location.href);
+
+    if (newFilter === "all") {
+      url.searchParams.delete("filter");
+    } else {
+      url.searchParams.set("filter", newFilter);
+    }
+
+    window.history.pushState({}, "", url);
+  }
+
+  const filteredTasks = useMemo(() => {
+    return tasks.filter((task) => {
+      const matchesSearch = task.title
+        .toLowerCase()
+        .includes(searchTerm.toLowerCase().trim());
+
+      const matchesFilter =
+        filter === "all" ||
+        (filter === "completed" && task.done) ||
+        (filter === "pending" && !task.done);
+
+      return matchesSearch && matchesFilter;
+    });
+  }, [tasks, searchTerm, filter]);
 
   return (
     <section className="task-list-section">
@@ -42,24 +99,11 @@ function TaskList({ selectedSubject }) {
       <input
         type="search"
         placeholder="Search tasks..."
-        value={state.search}
-        onChange={(e) =>
-          dispatch({
-            type: "SET_SEARCH",
-            value: e.target.value,
-          })
-        }
+        value={searchInput}
+        onChange={(event) => setSearchInput(event.target.value)}
       />
 
-      <select
-        value={state.filter}
-        onChange={(e) =>
-          dispatch({
-            type: "SET_FILTER",
-            value: e.target.value,
-          })
-        }
-      >
+      <select value={filter} onChange={handleFilterChange}>
         <option value="all">All Tasks</option>
         <option value="pending">Pending</option>
         <option value="completed">Completed</option>
@@ -68,7 +112,9 @@ function TaskList({ selectedSubject }) {
       <div className="task-list">
         {filteredTasks.length > 0 ? (
           filteredTasks.map((task) => {
-            const subject = subjects.find((item) => item.id === task.subjectId);
+            const subject = subjects.find(
+              (item) => item.id === task.subjectId
+            );
 
             return (
               <TaskItem
